@@ -1,10 +1,10 @@
-import { DUR, MQ, gsap, revealHeading, riseIn } from './core.js'
+import { DUR, MQ, blurWords, gsap, revealHeading, riseIn } from './core.js'
 
 /*
- * Per-section reveals (no parallax here — that's kept for the hero only).
- * Each section enters with a clear
- * hierarchy: heading first (masked lines), then supporting text, then the
- * cards/media. Desktop gets the full choreography; phones get shorter,
+ * Per-section reveals for Testimonials, Membership, FAQ and the footer
+ * (the new light chapters live in scenes.js). Headings on the light pages
+ * sharpen word by word like the rest of the light chapters; then
+ * supporting text, then the cards. Desktop gets the full choreography; phones get shorter,
  * lighter versions of the same moves.
  */
 export function sectionMotion() {
@@ -14,48 +14,19 @@ export function sectionMotion() {
     const r = revealHeading(document.querySelector(sel), opts)
     if (r) splits.push(r.split)
   }
+  // light pages: word-by-word blur, tied to the scroll
+  const blurHeading = (sel) => {
+    const r = blurWords(document.querySelector(sel))
+    if (r) splits.push(r.split)
+  }
 
   mm.add({ desktop: MQ.desktop, mobile: MQ.mobile }, ({ conditions }) => {
     const d = conditions.desktop
     const y = d ? 48 : 28
 
-    /* ---------------- Separators: line draws out from the centre ---------------- */
-    gsap.utils.toArray('.divider').forEach((div) => {
-      gsap
-        .timeline({ scrollTrigger: { trigger: div, start: 'top 92%', once: true } })
-        .from(div.querySelector('.divider__line'), { scaleX: 0, duration: 1.6, ease: 'chapter' })
-        .from(div.querySelector('.divider__mark'), { scale: 0, opacity: 0, duration: 0.7, ease: 'back.out(2.2)' }, 0.25)
-    })
-
-    /* ---------------- Our Goals ---------------- */
-    const goals = document.querySelector('.goals')
-    if (goals) {
-      const rows = gsap.utils.toArray('.goals__row')
-      const tl = gsap.timeline({ scrollTrigger: { trigger: '.goals__card', start: 'top 80%', once: true } })
-      tl.from('.goals__card', { y, opacity: 0, scale: 0.97, duration: 1.3, ease: 'cinema', clearProps: 'transform,opacity' }, 0.15)
-        .from('.goals__head > *', { y: 20, opacity: 0, duration: 0.9, ease: 'cinema', stagger: 0.1, clearProps: 'transform,opacity' }, 0.5)
-        .from(rows, { y: 24, opacity: 0, duration: 0.9, ease: 'cinema', stagger: 0.12, clearProps: 'transform,opacity' }, 0.65)
-      // each bullet lights up as its row arrives
-      tl.from('.goals__bullet', { scale: 0, duration: 0.6, ease: 'back.out(2.5)', stagger: 0.12 }, 0.8)
-    }
-
-    /* ---------------- Services ---------------- */
-    heading('.services__title')
-    riseIn(['.services__eyebrow', '.services__all'], { trigger: '.services__head', y: 24, stagger: 0.12 })
-    gsap.utils.toArray('.services__card').forEach((card, i) => {
-      const photo = card.querySelector('.services__photo')
-      gsap
-        .timeline({ scrollTrigger: { trigger: card, start: 'top 90%', once: true }, delay: d ? (i % 2) * 0.12 : 0 })
-        .fromTo(
-          card,
-          { y: y * 1.4, opacity: 0, clipPath: 'inset(14% 0% 0% 0% round 24px)' },
-          { y: 0, opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.3, ease: 'cinema', clearProps: 'transform,opacity,clipPath' },
-        )
-        .from(photo, { scale: 1.3, duration: 1.8, ease: 'cinema', clearProps: 'transform' }, 0)
-    })
 
     /* ---------------- Testimonials ---------------- */
-    heading('.voices__title')
+    blurHeading('.voices__title')
     riseIn(['.voices__eyebrow', '.voices__lead'], { trigger: '.voices__head', y: 20, stagger: 0.15, delay: 0.15 })
     // cards arrive at different moments and depths
     const cardMoves = [
@@ -78,7 +49,7 @@ export function sectionMotion() {
         )
     })
     /* ---------------- Membership ---------------- */
-    heading('.plans__title')
+    blurHeading('.plans__title')
     riseIn(['.plans__eyebrow', '.plans__lead', '.plans__switch'], { trigger: '.plans__head', y: 20, stagger: 0.12, delay: 0.15 })
     const featured = document.querySelector('.plans__card--featured')
     gsap
@@ -90,7 +61,7 @@ export function sectionMotion() {
       .from('.plans__benefits li', { x: -10, opacity: 0, duration: 0.6, ease: 'cinema', stagger: 0.03, clearProps: 'transform,opacity' }, '-=0.9')
 
     /* ---------------- FAQ ---------------- */
-    heading('.faq__title')
+    blurHeading('.faq__title')
     riseIn(['.faq__eyebrow', '.faq__contact'], { trigger: '.faq__intro', y: 24, stagger: 0.2, delay: 0.3 })
     riseIn('.faq__item', { trigger: '.faq__list', start: 'top 82%', y: 30, stagger: 0.09, duration: 0.9 })
 

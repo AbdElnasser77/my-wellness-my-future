@@ -9,8 +9,8 @@
   overflow: hidden;
   color: var(--color-cloud);
   background:
-    radial-gradient(ellipse 60% 45% at 50% 0%, rgb(96 150 72 / 0.35), transparent 70%),
-    radial-gradient(ellipse 40% 40% at 100% 100%, rgb(196 228 150 / 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 50% 0%, rgb(111 140 92 / 0.35), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 100% 100%, rgb(207 180 151 / 0.12), transparent 70%),
     linear-gradient(180deg, var(--color-deep), var(--color-night));
 }
 
@@ -69,7 +69,7 @@
   font-size: clamp(1rem, 1.15vw, 1.1rem);
   line-height: 1.7;
   text-wrap: balance;
-  color: rgb(236 244 230 / 0.72);
+  color: rgb(236 229 219 / 0.72);
 }
 
 /* ---------- Monthly / yearly switch ---------- */
@@ -91,7 +91,7 @@
   width: calc(50% - 5px);
   border-radius: 999px;
   background: var(--color-blue);
-  box-shadow: 0 8px 20px rgb(96 150 72 / 0.4);
+  box-shadow: 0 8px 20px rgb(111 140 92 / 0.4);
   /* physical feel: quick start, soft landing with a hint of overshoot */
   transition: translate 0.55s cubic-bezier(0.34, 1.32, 0.64, 1), scale 0.2s ease;
 }
@@ -114,7 +114,7 @@
   border-radius: 999px;
   font-size: 0.92rem;
   font-weight: 600;
-  color: rgb(236 244 230 / 0.7);
+  color: rgb(236 229 219 / 0.7);
   background: none;
   cursor: pointer;
   transition: color 0.3s ease;
@@ -147,7 +147,7 @@
 
 .plans__card:hover {
   translate: 0 -6px;
-  border-color: rgb(196 228 150 / 0.4);
+  border-color: rgb(207 180 151 / 0.4);
 }
 
 /* Premium: light card, a little taller */
@@ -156,7 +156,7 @@
   color: var(--color-deep);
   border-color: transparent;
   background: linear-gradient(180deg, #fff, var(--color-cloud));
-  box-shadow: 0 30px 70px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(196 228 150 / 0.4);
+  box-shadow: 0 30px 70px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(207 180 151 / 0.4);
 }
 
 .plans__card--featured:hover {
@@ -174,11 +174,11 @@
 .plans__ideal {
   margin: 8px 0 0;
   font-size: 0.9rem;
-  color: rgb(236 244 230 / 0.65);
+  color: rgb(236 229 219 / 0.65);
 }
 
 .plans__card--featured .plans__ideal {
-  color: rgb(14 30 20 / 0.65);
+  color: rgb(34 49 74 / 0.65);
 }
 
 .plans__price {
@@ -191,7 +191,7 @@
 }
 
 .plans__card--featured .plans__price {
-  border-top-color: rgb(14 30 20 / 0.12);
+  border-top-color: rgb(34 49 74 / 0.12);
 }
 
 @keyframes plans-price {
@@ -263,7 +263,7 @@
 .plans__card--featured .plans__cta {
   border-color: transparent;
   background: var(--color-blue);
-  box-shadow: 0 10px 24px rgb(96 150 72 / 0.3);
+  box-shadow: 0 10px 24px rgb(111 140 92 / 0.3);
 }
 
 .plans__card--featured .plans__cta:hover {
@@ -318,7 +318,7 @@
   margin-top: 1px;
   border-radius: 50%;
   color: var(--color-sky);
-  background: rgb(196 228 150 / 0.16);
+  background: rgb(207 180 151 / 0.16);
 }
 
 .plans__card--featured .plans__check {

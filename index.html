@@ -1,16 +1,161 @@
 <!doctype html>
-<html lang="en" style="background:#060c08">
+<html lang="en" data-page="dark" style="background:#131c2b">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preload" href="/brand/logo.svg" as="image" type="image/svg+xml" />
-    <link rel="preload" href="/hero/poster.webp" as="image" type="image/webp" fetchpriority="high" />
-    <meta name="theme-color" content="#060c08" />
+    <link rel="preload" href="/hero/tree-loop-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+    <meta name="theme-color" content="#131c2b" />
     <title>My Wellness My Future — Wellness is a way of living</title>
     <meta name="description" content="Discover the dimensions of a healthier, more balanced and meaningful life." />
+
+    <!--
+      Intro loader styles. They live here (not in the JS bundle) so the
+      loader paints on the very first frame. The same markup is rendered
+      by src/components/Preloader, which takes over seamlessly.
+      Literal colours on purpose: the site's CSS variables may not be
+      loaded yet.
+    -->
+    <style>
+      .preloader {
+        --veil: 1;
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .preloader::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        opacity: var(--veil);
+        background:
+          radial-gradient(ellipse 60% 50% at 50% 45%, rgb(47 63 90 / 0.55), transparent 70%),
+          #131c2b;
+      }
+      .preloader__glow {
+        position: absolute;
+        inset: 0;
+      }
+      /* soft light pulsing behind the logo */
+      .preloader__halo {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: min(70vw, 520px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgb(207 180 151 / 0.28), rgb(111 140 92 / 0.1) 45%, transparent 70%);
+        transform: translate(-50%, -58%);
+        animation: preloader-halo 3.2s ease-in-out infinite;
+      }
+      .preloader__mark {
+        position: relative;
+      }
+      .preloader__logo {
+        display: block;
+        width: clamp(96px, 14vw, 140px);
+        height: auto;
+        overflow: visible;
+        /* no filter here: a blur re-rendered on every frame of the drawing
+           made it stutter; the halo behind gives the glow instead */
+      }
+      .preloader__meta {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .preloader__name {
+        position: relative;
+        margin: 28px 0 32px;
+        font-family: 'Manrope Variable', system-ui, sans-serif;
+        font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+        line-height: 1.25; /* fixed so the layout doesn't shift when the font loads */
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: #ece5db;
+        visibility: hidden; /* waits for the real font: shown by React */
+      }
+      .preloader.is-live .preloader__name {
+        visibility: visible;
+        animation: preloader-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      /* hairline progress bar */
+      .preloader__bar {
+        position: relative;
+        width: 160px;
+        height: 1px;
+        overflow: hidden;
+        background: rgb(236 229 219 / 0.15);
+        animation: preloader-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+      }
+      .preloader__bar span {
+        position: absolute;
+        inset: 0;
+        transform-origin: left;
+        background: linear-gradient(90deg, #6f8c5c, #cfb497, #ece5db);
+        box-shadow: 0 0 10px #cfb497;
+        transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      /* the navbar's logo stays hidden until the intro logo lands on it */
+      .logo-intro .nav__logo {
+        visibility: hidden;
+      }
+
+      /* the logo drawing: pure CSS, runs once from first paint
+         (Preloader.jsx waits for it to end, DRAWN_AT_S = 2.75s) */
+      #boot .preloader__logo path {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        fill-opacity: 0;
+        animation:
+          preloader-draw 2.4s cubic-bezier(0.45, 0, 0.55, 1) forwards,
+          preloader-fill 0.7s cubic-bezier(0.33, 1, 0.68, 1) 2.05s forwards,
+          preloader-stroke 0.5s linear 2.25s forwards;
+      }
+      @keyframes preloader-draw { to { stroke-dashoffset: 0; } }
+      @keyframes preloader-fill { to { fill-opacity: 1; } }
+      @keyframes preloader-stroke { to { stroke-opacity: 0; } }
+      @keyframes preloader-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes preloader-halo {
+        0%, 100% { opacity: 0.6; transform: translate(-50%, -58%) scale(0.92); }
+        50% { opacity: 1; transform: translate(-50%, -58%) scale(1.05); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .preloader__logo path {
+          animation: none;
+          stroke-dashoffset: 0;
+          fill-opacity: 1;
+          stroke-opacity: 0;
+        }
+      }
+    </style>
   </head>
   <body>
+    <!-- intro loader: paints before any JS; src/components/Preloader drives it -->
+    <script>window.__bootT = performance.now()</script>
+    <div id="boot" class="preloader" role="status" aria-label="Loading">
+      <div class="preloader__glow" aria-hidden="true"><div class="preloader__halo"></div></div>
+      <div class="preloader__mark" aria-hidden="true">
+        <svg class="preloader__logo" viewBox="0 0 1200 1174">
+          <path d="%LOGO_D%" pathLength="1" fill="%LOGO_FILL%" fill-rule="evenodd"
+            stroke="#cfb497" stroke-width="12" />
+        </svg>
+      </div>
+      <div class="preloader__meta">
+        <p class="preloader__name">My Wellness My Future</p>
+        <div class="preloader__bar" aria-hidden="true"><span style="transform: scaleX(0.04)"></span></div>
+      </div>
+    </div>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

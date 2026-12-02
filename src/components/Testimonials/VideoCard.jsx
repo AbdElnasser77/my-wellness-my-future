@@ -251,7 +251,9 @@ function Excerpt({ text, expanded, onToggle }) {
       const lineHeight = parseFloat(getComputedStyle(quote).lineHeight)
       setHeights({ collapsed: lineHeight * COLLAPSED_LINES, full: quote.scrollHeight })
     }
-    measure()
+    // no synchronous measure here: that forced a full-page layout in the
+    // middle of mounting. ResizeObserver reports once right after the
+    // browser's own layout, where reading sizes is free.
     const ro = new ResizeObserver(measure)
     ro.observe(box)
     return () => ro.disconnect()

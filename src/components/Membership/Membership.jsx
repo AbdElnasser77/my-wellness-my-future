@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { gsap } from 'gsap'
 import { ArrowRight, Check, ShieldCheck } from 'lucide-react'
 import { PLANS } from './membershipContent.js'
 import './Membership.css'
@@ -121,22 +120,29 @@ function AnimatedPrice({ value, longest }) {
     const el = ref.current
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const state = { n: shown.current }
-    const tween = gsap.to(state, {
-      n: value,
-      duration: reduce ? 0 : 0.9,
-      ease: 'power3.out',
-      onUpdate: () => {
-        el.textContent = Math.round(state.n).toLocaleString('en-US')
-      },
-      onComplete: () => {
-        shown.current = value
-      },
+    let tween = null
+    let cancelled = false
+    // GSAP is lazy-loaded (it is not needed to first paint the page)
+    import('gsap').then(({ gsap }) => {
+      if (cancelled) return
+      tween = gsap.to(state, {
+        n: value,
+        duration: reduce ? 0 : 0.9,
+        ease: 'power3.out',
+        onUpdate: () => {
+          el.textContent = Math.round(state.n).toLocaleString('en-US')
+        },
+        onComplete: () => {
+          shown.current = value
+        },
+      })
+      if (!reduce && value !== shown.current) {
+        gsap.fromTo(el, { yPercent: 12, opacity: 0.4 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'power3.out' })
+      }
     })
-    if (!reduce && value !== shown.current) {
-      gsap.fromTo(el, { yPercent: 12, opacity: 0.4 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'power3.out' })
-    }
     return () => {
-      tween.kill()
+      cancelled = true
+      tween?.kill()
       shown.current = value
     }
   }, [value])

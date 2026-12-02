@@ -1,0 +1,219 @@
+/* =========================================================
+   Light pages — Testimonials, Membership and FAQ on cream paper,
+   to match the light chapters after the hero (Approach.css,
+   Services.css). Serif headings with italic accents, navy ink,
+   white cards; Premium becomes the one navy card.
+   Loaded after the section stylesheets in App.jsx.
+   ========================================================= */
+
+.voices,
+.plans,
+.faq {
+  color: var(--ink);
+  background: rgb(var(--night));
+  background-image: none;
+}
+
+/* ---------- shared: label, serif headings, lead text ---------- */
+
+.voices__eyebrow,
+.plans__eyebrow,
+.faq__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sand-deep);
+}
+
+.voices__eyebrow span,
+.plans__eyebrow span,
+.faq__eyebrow span {
+  width: 6px;
+  height: 6px;
+  background: var(--sand-deep);
+}
+
+.voices__title,
+.plans__title,
+.faq__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+  color: var(--ink);
+}
+
+/* italic accents instead of the cream gradient (which suits dark pages;
+   motion.css loads later, hence the extra specificity) */
+.voices .voices__title em,
+.plans .plans__title em,
+.faq .faq__title em {
+  font-style: italic;
+  color: var(--ink);
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+}
+
+.voices__lead,
+.plans__lead,
+.faq__contact-text {
+  color: var(--ink-soft);
+}
+
+/* ---------- Testimonials ---------- */
+
+.voices__card {
+  box-shadow: 0 24px 50px rgb(31 44 64 / 0.14);
+}
+
+.voices__card:hover {
+  box-shadow: 0 30px 60px rgb(31 44 64 / 0.2);
+}
+
+/* ---------- Membership ---------- */
+
+.plans__switch {
+  border-color: rgb(31 44 64 / 0.14);
+  background: rgb(255 255 255 / 0.7);
+}
+
+.plans__switch-option {
+  color: var(--ink-soft);
+}
+
+.plans__card {
+  color: var(--ink);
+  border: 1px solid rgb(31 44 64 / 0.08);
+  background: #fff;
+  box-shadow: 0 24px 50px rgb(31 44 64 / 0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.plans__card:hover {
+  border-color: rgb(156 124 91 / 0.45);
+}
+
+.plans__ideal {
+  color: var(--ink-soft);
+}
+
+.plans__price {
+  border-top-color: rgb(31 44 64 / 0.1);
+}
+
+.plans__cta {
+  border-color: rgb(31 44 64 / 0.2);
+  color: var(--ink);
+}
+
+.plans__cta-icon {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.plans__cta:hover {
+  color: #fff;
+}
+
+.plans__check {
+  color: var(--sand-deep);
+  background: rgb(156 124 91 / 0.14);
+}
+
+/* Premium: the one navy card on the cream page */
+.plans__card--featured {
+  color: #f4efe8;
+  border-color: transparent;
+  background: linear-gradient(170deg, #2a3a55, #131c2b);
+  box-shadow: 0 30px 70px rgb(19 28 43 / 0.3);
+}
+
+.plans__card--featured:hover {
+  border-color: transparent;
+}
+
+.plans__card--featured .plans__ideal {
+  color: rgb(236 229 219 / 0.7);
+}
+
+.plans__card--featured .plans__price {
+  border-top-color: rgb(236 229 219 / 0.15);
+}
+
+.plans__card--featured .plans__cta {
+  color: #fff;
+}
+
+.plans__card--featured .plans__cta-icon {
+  color: var(--color-blue);
+  background: #fff;
+}
+
+/* ---------- FAQ ---------- */
+
+.faq__bg,
+.faq__tint {
+  display: none;
+}
+
+.faq__contact {
+  border-top-color: rgb(31 44 64 / 0.12);
+}
+
+.faq__contact-button {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.faq__contact-button:hover {
+  background: var(--color-ocean);
+}
+
+.faq__item {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(31 44 64 / 0.08), 0 10px 30px rgb(31 44 64 / 0.05);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.faq__item:hover {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(31 44 64 / 0.14), 0 14px 34px rgb(31 44 64 / 0.08);
+}
+
+.faq__item.is-open {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(156 124 91 / 0.45), 0 18px 40px rgb(31 44 64 / 0.1);
+}
+
+.faq__q button:focus-visible {
+  outline-color: var(--sand-deep);
+}
+
+.faq__num {
+  color: rgb(156 124 91 / 0.75);
+}
+
+.faq__item.is-open .faq__num {
+  color: var(--sand-deep);
+}
+
+.faq__toggle {
+  color: var(--ink);
+  background: rgb(31 44 64 / 0.07);
+}
+
+.faq__item.is-open .faq__toggle {
+  color: #fff;
+  background: var(--color-blue);
+}
+
+.faq__a p,
+.faq__item.is-open .faq__a p {
+  color: var(--ink-soft);
+  background: none;
+}

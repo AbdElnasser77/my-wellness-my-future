@@ -3,25 +3,26 @@ import { SERVICES } from './servicesContent.js'
 import './Services.css'
 
 /*
- * "Programs & Services" — 12-column grid with alternating 5/7 and 7/5 card
- * widths. Each card shows its photo with a title pill + arrow; on hover/focus
- * a panel slides up from the bottom with the icon, title and description.
+ * "How we care" — 12-column grid with alternating 5/7 and 7/5 card
+ * widths. Each card shows its photo with a title pill; on hover/focus a
+ * navy panel slides up from the bottom with the icon, title and
+ * description. On the cream page; the heading sharpens word by word and
+ * the cards rise in (motion/scenes.js).
  */
 function Services() {
-    return (
+  return (
     <section className="services" id="services" aria-labelledby="services-title">
       <div className="services__inner">
         <header className="services__head">
           <div>
-            <p className="services__eyebrow" data-reveal>
-              <span aria-hidden="true" />
-              Our Services
+            <p className="eyebrow" data-rise>
+              Our services
             </p>
-            <h2 className="services__title" id="services-title" data-reveal>
-              Programs <em>&amp; Services</em>
+            <h2 className="services__title" id="services-title" data-blur-words>
+              How we <em>care.</em>
             </h2>
           </div>
-          <a href="#contact" className="services__all" data-reveal>
+          <a href="#contact" className="services__all" data-rise>
             View all services
             <span className="services__all-icon" aria-hidden="true">
               <ArrowRight size={18} strokeWidth={1.75} />

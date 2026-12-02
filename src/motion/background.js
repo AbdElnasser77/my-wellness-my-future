@@ -1,23 +1,31 @@
 import { ScrollTrigger, gsap } from './core.js'
 
 /*
- * Scroll-driven page colour.
+ * Page colour + theme.
  *
- * The page background is one CSS variable (--night, an "R G B" triplet)
- * that every section's background and edge fades use. As each section
- * takes over the middle of the screen, the whole page fades to that
- * section's own deep shade — all dark enough to keep text readable.
- * Reduced motion: the colour still changes, just instantly.
+ * The hero is dark (it paints its own navy), everything after it sits on
+ * cream paper, and the footer is dark again. The page colour is one CSS
+ * variable (--night, an "R G B" triplet) used by every light section's
+ * background, shifting gently between creams as you scroll.
+ *
+ * `html[data-page]` says which theme is under the menu ("dark" | "light"),
+ * so the navbar can switch its colours. The hero sets it while it shrinks
+ * into a card (motion/hero.js); the sections below set it here.
  */
 const PALETTE = {
-  '#home': '6 12 8', //          forest night
-  '#about': '6 12 8', //         (video section)
-  '#goals': '14 30 21', //       deep moss
-  '#services': '9 24 27', //     dark teal pond
-  '#testimonials': '16 26 13', // olive shade
-  '#membership': '13 23 31', //  night blue-green
-  '#faq': '20 24 15', //         bark
-  '#contact': '8 18 11', //      meadow dusk
+  '#about': ['247 243 236', 'light'],
+  '#services': ['245 242 234', 'light'],
+  '#mission': ['247 243 236', 'light'],
+  '#vision': ['246 241 232', 'light'],
+  '#promise': ['247 243 236', 'light'],
+  '#testimonials': ['244 240 232', 'light'],
+  '#membership': ['247 243 236', 'light'],
+  '#faq': ['245 241 233', 'light'],
+}
+
+export function setPageTheme(theme) {
+  const root = document.documentElement
+  if (root.dataset.page !== theme) root.dataset.page = theme
 }
 
 export function backgroundMotion() {
@@ -26,9 +34,9 @@ export function backgroundMotion() {
   const triggers = []
 
   const fadeTo = (rgb) =>
-    gsap.to(root, { '--night': rgb, duration: instant ? 0 : 1.2, ease: 'power2.inOut', overwrite: 'auto' })
+    gsap.to(root, { '--night': rgb, duration: instant ? 0 : 1, ease: 'power2.inOut', overwrite: 'auto' })
 
-  Object.entries(PALETTE).forEach(([sel, rgb]) => {
+  Object.entries(PALETTE).forEach(([sel, [rgb]]) => {
     const el = document.querySelector(sel)
     if (!el) return
     triggers.push(
@@ -40,6 +48,18 @@ export function backgroundMotion() {
       }),
     )
   })
+
+  // the dark footer: switch the menu once the footer reaches it
+  const footer = document.querySelector('#contact')
+  if (footer) {
+    triggers.push(
+      ScrollTrigger.create({
+        trigger: footer,
+        start: 'top 60px',
+        onToggle: (self) => setPageTheme(self.isActive ? 'dark' : 'light'),
+      }),
+    )
+  }
 
   return {
     revert() {

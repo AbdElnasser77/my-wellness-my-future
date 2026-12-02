@@ -1,0 +1,446 @@
+/* =========================================================
+   Light chapters: Intro statement, Mission, Vision, Promise.
+   Cream paper, navy ink, serif headings. Motion: motion/scenes.js
+   ========================================================= */
+
+/* shared small caps label */
+.eyebrow {
+  margin: 0 0 clamp(16px, 2.6vh, 26px);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sand-deep);
+}
+
+/* shared outline pill with an italic serif label */
+.consult {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px 11px 24px;
+  border: 1px solid rgb(31 44 64 / 0.3);
+  border-radius: 999px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--ink);
+  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.consult svg {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.consult:hover {
+  border-color: var(--ink);
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.consult:hover svg {
+  transform: translateX(3px);
+}
+
+/* every light chapter: paper + ink + serif display */
+.intro,
+.mission,
+.vision,
+.promise {
+  position: relative;
+  color: var(--ink);
+  background: rgb(var(--night));
+}
+
+.intro__statement,
+.mission__title,
+.vision__title,
+.promise__title,
+.promise__closing {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.intro__statement em,
+.mission__title em,
+.promise__closing em {
+  font-style: italic;
+}
+
+/* ---------- Intro: the name as a statement ---------- */
+
+.intro {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.intro__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  padding: 16vh clamp(20px, 6vw, 40px) 20vh;
+  text-align: center;
+}
+
+.intro__statement {
+  font-size: clamp(2.6rem, 6.2vw, 6rem);
+  line-height: 1.04;
+}
+
+.intro__text {
+  max-width: 36em;
+  margin: clamp(26px, 4.5vh, 44px) auto 0;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+/* Our Goals: four columns between hairlines, numbered */
+.intro__goals {
+  margin-top: clamp(48px, 9vh, 96px);
+}
+
+.intro__goal-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgb(31 44 64 / 0.14);
+  border-bottom: 1px solid rgb(31 44 64 / 0.14);
+}
+
+.intro__goal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(22px, 3.6vh, 34px) clamp(12px, 1.6vw, 24px);
+}
+
+.intro__goal + .intro__goal {
+  border-left: 1px solid rgb(31 44 64 / 0.14);
+}
+
+.intro__goal-num {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--sand-deep);
+}
+
+.intro__goal-text {
+  max-width: 11em;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+
+/* ---------- Mission: one screen, cut-out flowers along the bottom ---------- */
+
+.mission {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* the text sits over the flowers */
+.mission__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin-top: -4vh;
+  padding: 0 clamp(20px, 6vw, 40px);
+  text-align: center;
+}
+
+.mission__title {
+  /* scales with the height too, so short screens still fit everything */
+  font-size: clamp(2.2rem, min(6.4vw, 12vh), 6.4rem);
+  line-height: 1;
+}
+
+.mission__text {
+  max-width: 50em;
+  margin: clamp(12px, 3.6vh, 34px) auto 0;
+  font-size: clamp(0.86rem, 1.9vh, 1rem);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.mission__strong {
+  margin: clamp(6px, 1.6vh, 14px) auto clamp(14px, 4vh, 38px);
+  font-size: clamp(0.86rem, 1.9vh, 1rem);
+  font-weight: 600;
+}
+
+/* transparent cut-out on the cream: always shown whole, full width,
+   standing on the bottom edge (the text runs over it) */
+.mission__flowers {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* ---------- Vision: text left, photo slides in from the right ---------- */
+
+.vision {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 90px);
+  min-height: 110vh;
+  padding: 12vh 0 12vh clamp(20px, 6.5vw, 96px);
+  overflow: hidden;
+}
+
+.vision__text {
+  max-width: 560px;
+}
+
+.vision__title {
+  font-size: clamp(2.2rem, 3.6vw, 3.7rem);
+  line-height: 1.08;
+}
+
+.vision__body {
+  margin: clamp(22px, 3.6vh, 34px) 0 0;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.vision__strong {
+  margin: 12px 0 clamp(26px, 4vh, 40px);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.vision__media {
+  height: min(82vh, 820px);
+  border-radius: 22px 0 0 22px;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.vision__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 78%; /* the hills, not the sky */
+}
+
+/* ---------- Promise: photo + overlapping glass panels, then full bleed ---------- */
+
+.promise__stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* the photo always fills the stage; clip-path shapes it into the card
+   (motion opens it up to full screen) */
+.promise__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%; /* the tree + sun inside the card */
+  clip-path: inset(9% 36% 9% 36% round 22px);
+  will-change: clip-path;
+}
+
+.promise__panel {
+  position: absolute;
+  z-index: 1;
+  width: min(31vw, 460px);
+  padding: clamp(22px, 3vh, 34px) clamp(22px, 2.4vw, 36px);
+  border: 1px solid rgb(255 255 255 / 0.65);
+  border-radius: 18px;
+  background: rgb(250 247 241 / 0.62);
+  box-shadow: 0 24px 60px rgb(31 44 64 / 0.12);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+}
+
+.promise__panel--lead {
+  left: 8vw;
+  top: 16vh;
+}
+
+.promise__panel--list {
+  right: 8vw;
+  bottom: 14vh;
+}
+
+.promise__title {
+  font-size: clamp(1.8rem, 2.6vw, 2.7rem);
+  line-height: 1.12;
+}
+
+.promise__points {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.promise__points li {
+  display: flex;
+  gap: 12px;
+}
+
+.promise__points li::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.55em;
+  border-radius: 50%;
+  background: var(--color-blue);
+}
+
+/* the line written across the photo once it fills the screen */
+.promise__closing {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 0 8vw;
+  font-size: clamp(2.6rem, 6vw, 6rem);
+  line-height: 1.04;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 4px 40px rgb(19 28 43 / 0.45);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-height: 640px) and (min-width: 900px) {
+  .mission .eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .mission__inner {
+    margin-top: 0;
+  }
+}
+
+/* ---------- horizontal strip (desktop; class set by motion/scenes.js) ---------- */
+
+.chapters--h {
+  overflow: hidden;
+}
+
+.chapters--h .chapters__track {
+  display: flex;
+  width: 300vw;
+  will-change: transform;
+}
+
+.chapters--h .chapters__track > section {
+  flex: none;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+}
+
+.chapters--h .vision {
+  min-height: 0;
+  padding-block: 0;
+}
+
+/* ---------- phones / narrow ---------- */
+
+@media (max-width: 899px) {
+  .intro {
+    min-height: 80vh;
+  }
+
+
+  .intro__goal-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .intro__goal:nth-child(3) {
+    border-left: 0;
+  }
+
+  .intro__goal:nth-child(n + 3) {
+    border-top: 1px solid rgb(31 44 64 / 0.14);
+  }
+
+  .mission {
+    height: auto;
+    min-height: 0;
+    padding: 14vh 0 26vh;
+  }
+
+  .mission__inner {
+    margin-top: 0;
+  }
+
+  .mission__flowers {
+    width: 160%;
+    left: -30%;
+  }
+
+  .vision {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 10vh 20px;
+  }
+
+  .vision__media {
+    height: 56vh;
+    border-radius: 20px;
+  }
+
+  .promise__stage {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: auto;
+    padding: 10vh 20px;
+    overflow: visible;
+  }
+
+  .promise__photo {
+    position: relative;
+    height: 58vh;
+    border-radius: 20px;
+    clip-path: none;
+  }
+
+  .promise__panel {
+    position: static;
+    width: auto;
+  }
+
+  .promise__closing {
+    display: none;
+  }
+}

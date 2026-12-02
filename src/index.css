@@ -1,25 +1,34 @@
 @import '@fontsource-variable/manrope';
 
 :root {
-  /* Colors */
-  --color-deep: #0e1e14;
-  --color-ocean: #1c3824;
-  --color-blue: #609648;
-  --color-sky: #c4e496;
-  --color-cloud: #ecf4e6;
-  --color-night: #060c08;
+  /* Colors — navy, cream & sand moodboard with leaf greens
+     (token names are kept from the first palette so nothing else breaks) */
+  --color-deep: #22314a;  /* navy */
+  --color-ocean: #2f3f5a; /* soft navy */
+  --color-blue: #6f8c5c;  /* leaf green — wellness accent */
+  --color-sky: #cfb497;   /* sand — warm highlight */
+  --color-cloud: #ece5db; /* cream — text */
+  --color-night: #131c2b; /* deep navy — hero, footer */
+
+  /* Light chapters (everything between the hero and the footer) */
+  --paper: #f7f3ec;              /* cream page */
+  --ink: #1f2c40;                /* navy text */
+  --ink-soft: rgb(31 44 64 / 0.7);
+  --sand-deep: #9c7c5b;          /* sand dark enough to read on cream */
+
   /* page colour as an RGB triplet — animated on scroll (motion/background.js);
-     every section's background and edge fades use it, so they stay seamless */
-  --night: 6 12 8;
+     every section's background and edge fades use it, so they stay seamless.
+     Cream by default: the hero and footer paint their own dark backgrounds. */
+  --night: 247 243 236;
 
   /* Typography */
   --font-display: 'Manrope Variable', system-ui, sans-serif;
   --font-sans: 'Manrope Variable', system-ui, sans-serif;
 
   /* Glass */
-  --glass-bg: rgb(14 30 20 / 0.52);
-  --glass-edge: inset 0 0 0 1px rgb(196 228 150 / 0.3), inset 0 1px 0 rgb(236 244 230 / 0.12);
-  --glass-glow: 0 8px 32px rgb(6 12 8 / 0.45), 0 0 24px rgb(96 150 72 / 0.25);
+  --glass-bg: rgb(34 49 74 / 0.52);
+  --glass-edge: inset 0 0 0 1px rgb(207 180 151 / 0.3), inset 0 1px 0 rgb(236 229 219 / 0.12);
+  --glass-glow: 0 8px 32px rgb(19 28 43 / 0.45), 0 0 24px rgb(111 140 92 / 0.25);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -31,10 +40,21 @@
   box-sizing: border-box;
 }
 
-/* smooth scrolling is handled by Lenis (hooks/useSmoothScroll) */
+/* smooth scrolling is handled by Lenis (motion/runtime.js) */
+
+/* no browser scrollbar (the page still scrolls with wheel, touch, keys);
+   with no bar there's no width change when scrolling unlocks */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
 
 body {
   margin: 0;
+  overflow-x: clip; /* never scroll sideways */
   background: rgb(var(--night));
   color: var(--color-cloud);
   font-family: var(--font-sans);

@@ -32,10 +32,12 @@ function Faq() {
       frame = requestAnimationFrame(() => requestAnimationFrame(measure))
     }
     remeasure()
-    document.fonts?.ready.then(remeasure)
+    // (not `document.fonts.ready`: just reading it forces a page layout)
+    document.fonts?.addEventListener('loadingdone', remeasure)
     window.addEventListener('resize', remeasure)
     return () => {
       cancelAnimationFrame(frame)
+      document.fonts?.removeEventListener('loadingdone', remeasure)
       window.removeEventListener('resize', remeasure)
     }
     // measured with the first answer open (the resting state); widths only
