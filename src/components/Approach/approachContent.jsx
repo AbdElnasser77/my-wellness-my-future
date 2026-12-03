@@ -4,10 +4,11 @@
  */
 
 export const INTRO = {
-  // words wrapped in * are set in italic
-  statement: 'My Wellness – *My Future*',
+  // stacked title lines; every second line is set in italic
+  title: ['My', 'Wellness', 'My', 'Future'],
+  lead: 'Is more than a health initiative.',
   text:
-    'Is more than a health initiative — it’s a growing community committed to empowering Emirati employees to take control of their physical, emotional, and mental wellness.',
+    'It’s a growing community committed to empowering Emirati employees to take control of their physical, emotional, and mental wellness.',
   goalsTitle: 'Our Goals',
   goals: [
     'Promote preventive health & wellness',

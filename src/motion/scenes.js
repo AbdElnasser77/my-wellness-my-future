@@ -60,6 +60,41 @@ export function sceneMotion() {
       })
     })
 
+    /* ---------- Intro: stacked capitals ---------- */
+    const introLines = gsap.utils.toArray('.intro__line')
+    if (introLines.length) {
+      // the lines rise out of their masks as the title comes into view
+      gsap.from(introLines, {
+        yPercent: 105,
+        duration: 1.3,
+        ease: 'cinema',
+        stagger: 0.1,
+        clearProps: 'transform',
+        scrollTrigger: { trigger: '.intro__title', start: 'top 80%', once: true },
+      })
+      // then, scrolling on, each line greys out as it climbs the screen
+      introLines.forEach((line) => {
+        gsap.fromTo(
+          line,
+          { color: '#1f2c40' },
+          {
+            color: 'rgba(31, 44, 64, 0.2)',
+            ease: 'none',
+            immediateRender: false,
+            scrollTrigger: { trigger: line, start: 'top 40%', end: 'top 2%', scrub: true },
+          },
+        )
+      })
+      // the stems draw downward
+      gsap.utils.toArray('.intro__stem-line').forEach((stem) => {
+        gsap.fromTo(
+          stem,
+          { scaleY: 0 },
+          { scaleY: 1, ease: 'none', scrollTrigger: { trigger: stem, start: 'top 85%', end: 'top 50%', scrub: 0.4 } },
+        )
+      })
+    }
+
     /* ---------- How we care: photo cards rise in ---------- */
     gsap.utils.toArray('.services__card').forEach((card, i) => {
       const photo = card.querySelector('.services__photo')
@@ -139,6 +174,13 @@ export function sceneMotion() {
         .to({}, { duration: 0.4 })
         .addLabel('open')
 
+      // expose the strip to motion/background.js, which tints the page per
+      // panel (the panels sit side by side, so their own triggers can't)
+      chapters.strip = {
+        trigger: tl.scrollTrigger,
+        stops: Object.fromEntries(Object.entries(tl.labels).map(([k, t]) => [k, t / tl.duration()])),
+      }
+
       /*
        * Never rest mid-slide: when scrolling pauses inside the strip, glide
        * on to the next resting point in the direction you were going (or
@@ -178,6 +220,7 @@ export function sceneMotion() {
       }
 
       cleanups.push(() => {
+        delete chapters.strip
         vTitle.revert()
         pTitle.revert()
         chapters.classList.remove('chapters--h')

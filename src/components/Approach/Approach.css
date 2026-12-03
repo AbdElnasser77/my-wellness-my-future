@@ -1,3 +1,6 @@
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-500-italic.css";
+
 /* =========================================================
    Light chapters: Intro statement, Mission, Vision, Promise.
    Cream paper, navy ink, serif headings. Motion: motion/scenes.js
@@ -52,7 +55,6 @@
   background: rgb(var(--night));
 }
 
-.intro__statement,
 .mission__title,
 .vision__title,
 .promise__title,
@@ -64,86 +66,129 @@
   text-wrap: balance;
 }
 
-.intro__statement em,
 .mission__title em,
 .promise__closing em {
   font-style: italic;
 }
 
-/* ---------- Intro: the name as a statement ---------- */
+/* ---------- Intro: stacked capitals, then numbered blocks ---------- */
 
 .intro {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
   overflow: hidden;
-}
-
-.intro__inner {
-  position: relative;
-  z-index: 1;
-  max-width: 980px;
-  padding: 16vh clamp(20px, 6vw, 40px) 20vh;
+  padding-bottom: clamp(110px, 20vh, 220px);
   text-align: center;
 }
 
-.intro__statement {
-  font-size: clamp(2.6rem, 6.2vw, 6rem);
-  line-height: 1.04;
+/* the title fills the first screen */
+.intro__hold {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 84px clamp(16px, 4vw, 48px) 0;
+}
+
+.intro__title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: min(17.5vh, 15.5vw);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* each line rises out of its own mask (padded so italic overhangs
+   and descenders aren't clipped) */
+.intro__mask {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.2em 0.06em;
+  margin: 0 -0.2em -0.06em;
+}
+
+.intro__line {
+  display: inline-block;
+}
+
+.intro__line--italic {
+  font-style: italic;
+  letter-spacing: -0.035em;
+}
+
+/* thin stem with a dot at each end, drawn on scroll */
+.intro__stem {
+  display: flex;
+  justify-content: center;
+  padding-block: clamp(36px, 7vh, 72px);
+}
+
+.intro__stem-line {
+  position: relative;
+  width: 1px;
+  height: clamp(80px, 14vh, 130px);
+  background: var(--ink);
+  transform-origin: top;
+}
+
+.intro__stem-line::before,
+.intro__stem-line::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.intro__stem-line::before { top: -2px; }
+.intro__stem-line::after { bottom: -2px; }
+
+.intro__block {
+  max-width: 640px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 6vw, 40px);
+}
+
+.intro__lead {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.9rem, 2.8vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.12;
+  text-wrap: balance;
 }
 
 .intro__text {
-  max-width: 36em;
-  margin: clamp(26px, 4.5vh, 44px) auto 0;
-  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  max-width: 31em;
+  margin: clamp(18px, 3vh, 28px) auto 0;
+  font-size: clamp(0.98rem, 1.1vw, 1.08rem);
   line-height: 1.75;
   color: var(--ink-soft);
 }
 
-/* Our Goals: four columns between hairlines, numbered */
-.intro__goals {
-  margin-top: clamp(48px, 9vh, 96px);
-}
-
+/* Our Goals: a numbered list between hairlines */
 .intro__goal-list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0;
+  margin: clamp(26px, 4.5vh, 44px) auto 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid rgb(31 44 64 / 0.14);
-  border-bottom: 1px solid rgb(31 44 64 / 0.14);
 }
 
 .intro__goal {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: clamp(22px, 3.6vh, 34px) clamp(12px, 1.6vw, 24px);
-}
-
-.intro__goal + .intro__goal {
-  border-left: 1px solid rgb(31 44 64 / 0.14);
-}
-
-.intro__goal-num {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  color: var(--sand-deep);
-}
-
-.intro__goal-text {
-  max-width: 11em;
+  padding: clamp(16px, 2.6vh, 24px) 0;
+  border-bottom: 1px solid rgb(31 44 64 / 0.14);
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+  font-size: clamp(1.3rem, 1.8vw, 1.65rem);
   font-weight: 400;
   line-height: 1.2;
   color: var(--ink);
   text-wrap: balance;
 }
+
 
 
 /* ---------- Mission: one screen, cut-out flowers along the bottom ---------- */
@@ -376,21 +421,12 @@
 /* ---------- phones / narrow ---------- */
 
 @media (max-width: 899px) {
-  .intro {
-    min-height: 80vh;
+  .intro__hold {
+    min-height: 82svh;
   }
 
-
-  .intro__goal-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .intro__goal:nth-child(3) {
-    border-left: 0;
-  }
-
-  .intro__goal:nth-child(n + 3) {
-    border-top: 1px solid rgb(31 44 64 / 0.14);
+  .intro__title {
+    font-size: min(19vw, 15vh);
   }
 
   .mission {

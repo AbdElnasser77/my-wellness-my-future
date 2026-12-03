@@ -158,7 +158,7 @@ html[data-page='light'] .nav {
   --nav-soft: rgb(31 44 64 / 0.68);
   --nav-line: rgb(31 44 64 / 0.22);
   --nav-ring: rgb(31 44 64 / 0.35);
-  --nav-bar: linear-gradient(180deg, rgb(247 243 236 / 0.85), rgb(247 243 236 / 0.6));
+  --nav-bar: linear-gradient(180deg, rgb(var(--night) / 0.85), rgb(var(--night) / 0.6));
 }
 
 html[data-page='light'] .nav__logo {

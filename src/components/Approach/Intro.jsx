@@ -1,35 +1,54 @@
-import { INTRO, withItalics } from './approachContent.jsx'
+import { INTRO } from './approachContent.jsx'
 import './Approach.css'
 
 /*
- * Intro — the name as a large serif statement, revealed word by word as
- * you scroll (motion/scenes.js), with the intro text and our goals under it.
- * Sits right under the hero, which has just shrunk into a card above it.
+ * Intro — the name set huge in stacked capitals that fill the screen; as you
+ * scroll on, each line greys out in turn, a thin stem draws down, and the
+ * blocks (the intro, then our goals) rise in underneath.
+ * Motion lives in motion/scenes.js.
  */
+
+function Stem() {
+  return (
+    <div className="intro__stem" aria-hidden="true">
+      <span className="intro__stem-line" />
+    </div>
+  )
+}
+
 function Intro() {
   return (
     <section className="intro" id="about" aria-labelledby="intro-title">
-      <div className="intro__inner">
-        <h2 className="intro__statement" id="intro-title" data-blur-words>
-          {withItalics(INTRO.statement)}
+      <div className="intro__hold">
+        <h2 className="intro__title" id="intro-title" aria-label={INTRO.title.join(' ')}>
+          {INTRO.title.map((line, i) => (
+            <span key={i} className="intro__mask" aria-hidden="true">
+              <span className={`intro__line${i % 2 ? ' intro__line--italic' : ''}`}>{line}</span>
+            </span>
+          ))}
         </h2>
-        <p className="intro__text" data-rise>
-          {INTRO.text}
-        </p>
+      </div>
 
-        <div className="intro__goals">
-          <p className="eyebrow" data-rise>
-            {INTRO.goalsTitle}
-          </p>
-          <ol className="intro__goal-list" data-rise-stagger>
-            {INTRO.goals.map((goal, i) => (
-              <li key={goal} className="intro__goal">
-                <span className="intro__goal-num">{String(i + 1).padStart(2, '0')}</span>
-                <span className="intro__goal-text">{goal}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
+      <Stem />
+
+      <div className="intro__block" data-rise-stagger>
+        <h3 className="intro__lead">{INTRO.lead}</h3>
+        <p className="intro__text">{INTRO.text}</p>
+      </div>
+
+      <Stem />
+
+      <div className="intro__block">
+        <h3 className="intro__lead" data-rise>
+          {INTRO.goalsTitle}
+        </h3>
+        <ol className="intro__goal-list" data-rise-stagger>
+          {INTRO.goals.map((goal) => (
+            <li key={goal} className="intro__goal">
+              {goal}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
