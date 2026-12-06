@@ -5,8 +5,8 @@ import './Services.css'
 /*
  * "How we care" — 12-column grid with alternating 5/7 and 7/5 card
  * widths. Each card shows its photo with a title pill; on hover/focus a
- * navy panel slides up from the bottom with the icon, title and
- * description. On the cream page; the heading sharpens word by word and
+ * light frosted panel fades up at the bottom with the title, description
+ * and a "Learn more" link. On the cream page; the heading sharpens word by word and
  * the cards rise in (motion/scenes.js).
  */
 function Services() {
@@ -36,9 +36,10 @@ function Services() {
               <img
                 className="services__photo"
                 src={s.image}
+                style={s.position ? { objectPosition: s.position } : undefined}
                 alt=""
-                width="1024"
-                height="683"
+                width="1376"
+                height="768"
                 loading="lazy"
                 decoding="async"
               />
@@ -50,14 +51,13 @@ function Services() {
 
               {/* hover state: slides up from the bottom */}
               <div className="services__panel">
-                <span className="services__icon">
-                  <img src={s.icon} alt="" width="150" height="150" loading="lazy" />
-                </span>
                 <h3 className="services__card-title">{s.title}</h3>
                 <p className="services__card-text">{s.text}</p>
                 <span className="services__more">
                   Learn more
-                  <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                  <span className="services__more-icon" aria-hidden="true">
+                    <ArrowUpRight size={15} strokeWidth={1.75} />
+                  </span>
                 </span>
               </div>
             </a>

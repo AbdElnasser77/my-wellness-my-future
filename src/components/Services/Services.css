@@ -157,90 +157,79 @@
 }
 
 .services__pill {
-  padding: 10px 18px;
-  border-radius: 14px;
-  font-size: clamp(0.95rem, 1.15vw, 1.2rem);
+  padding: 9px 16px;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 999px;
+  font-size: clamp(0.9rem, 1.05vw, 1.05rem);
   font-weight: 600;
-  color: #f4efe8;
-  background: var(--ink);
+  color: var(--ink);
+  background: rgb(247 243 236 / 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-/* hover panel: hidden below the card, slides up */
+/* hover panel: a light frosted card floating at the bottom of the photo;
+   fades up a little rather than sliding in from off the card */
 .services__panel {
   position: absolute;
-  inset: auto 0 0;
+  inset: auto clamp(12px, 1.2vw, 18px) clamp(12px, 1.2vw, 18px);
   z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: clamp(22px, 2.2vw, 36px);
-  color: #f4efe8;
-  background: linear-gradient(180deg, rgb(19 28 43 / 0.82), rgb(19 28 43 / 0.96));
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-radius: 24px 24px 0 0;
-  translate: 0 101%;
-  transition: translate 0.6s var(--ease-out);
-}
-
-.services__panel > * {
+  gap: 10px;
+  padding: clamp(20px, 1.9vw, 28px);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 18px;
+  color: var(--ink);
+  background: rgb(247 243 236 / 0.9);
+  box-shadow: 0 18px 40px rgb(31 44 64 / 0.16);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
   opacity: 0;
-  translate: 0 16px;
-  transition: opacity 0.4s ease, translate 0.5s var(--ease-out);
-}
-
-.services__icon {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: 16px;
-  border-radius: 50%;
-  background: #fff;
-  transition:
-    opacity 0.4s ease,
-    translate 0.5s var(--ease-out),
-    scale 0.5s var(--ease-out),
-    rotate 0.6s var(--ease-out),
-    box-shadow 0.4s ease;
-}
-
-.services__icon img {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-}
-
-.services__card:hover .services__icon {
-  scale: 1.08;
-  rotate: -8deg;
-  box-shadow: 0 0 0 6px rgb(207 180 151 / 0.2);
+  translate: 0 14px;
+  transition: opacity 0.35s ease, translate 0.45s var(--ease-out);
 }
 
 .services__card-title {
-  margin: 0 0 10px;
+  margin: 0;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.5rem, 1.9vw, 1.9rem);
-  font-weight: 400;
+  font-size: clamp(1.45rem, 1.8vw, 1.8rem);
+  font-weight: 500;
   line-height: 1.1;
 }
 
 .services__card-text {
-  max-width: 36em;
+  max-width: 38em;
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   line-height: 1.6;
-  color: rgb(236 229 219 / 0.82);
+  color: var(--ink-soft);
 }
 
 .services__more {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 18px;
+  gap: 10px;
+  margin-top: 6px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--color-sky);
+  color: var(--ink);
+}
+
+.services__more-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--color-blue); /* leaf green */
+  transition: translate 0.35s var(--ease-out);
+}
+
+.services__card:hover .services__more-icon {
+  translate: 2px -2px;
 }
 
 /* ---------- Hover / keyboard focus ---------- */
@@ -258,19 +247,9 @@
 
 .services__card:hover .services__panel,
 .services__card:focus-visible .services__panel {
-  translate: 0 0;
-}
-
-/* panel contents follow the panel up, one after another */
-.services__card:hover .services__panel > *,
-.services__card:focus-visible .services__panel > * {
   opacity: 1;
   translate: 0 0;
 }
-.services__card:hover .services__panel > :nth-child(1) { transition-delay: 0.12s; }
-.services__card:hover .services__panel > :nth-child(2) { transition-delay: 0.18s; }
-.services__card:hover .services__panel > :nth-child(3) { transition-delay: 0.24s; }
-.services__card:hover .services__panel > :nth-child(4) { transition-delay: 0.3s; }
 
 .services__card:focus-visible {
   outline: 2px solid var(--sand-deep);
@@ -280,8 +259,7 @@
 /* touch screens have no hover: show the panel content right away */
 @media (hover: none) {
   .services__bar { display: none; }
-  .services__panel,
-  .services__panel > * { translate: 0 0; opacity: 1; }
+  .services__panel { translate: 0 0; opacity: 1; }
   .services__card { height: auto; min-height: 420px; }
 }
 
@@ -297,7 +275,6 @@
   .services__photo,
   .services__bar,
   .services__panel,
-  .services__panel > *,
-  .services__card::before,
-  .services__icon { transition: none; }
+  .services__more-icon,
+  .services__card::before { transition: none; }
 }

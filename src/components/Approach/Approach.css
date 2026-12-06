@@ -71,32 +71,88 @@
   font-style: italic;
 }
 
-/* ---------- Intro: stacked capitals, then numbered blocks ---------- */
+/* ---------- Intro ("Our philosophy"): photo melting into the page ---------- */
 
 .intro {
-  overflow: hidden;
-  padding-bottom: clamp(110px, 20vh, 220px);
-  text-align: center;
-}
-
-/* the title fills the first screen */
-.intro__hold {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  background:
+    var(--sky-fade),
+    linear-gradient(180deg, rgb(var(--sky)) 0%, rgb(var(--night)) 40%);
   min-height: 100vh;
   min-height: 100svh;
-  padding: 84px clamp(16px, 4vw, 48px) 0;
+  overflow: hidden;
+}
+
+/* the photo sits on the right; soft gradients in the page colour blend
+   its left side and its top/bottom edges into the section */
+.intro__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.intro__photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 72%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 40%;
+}
+
+.intro__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* cream fade on the left (shared with the hero's paper); the top starts
+     from the same sky as that paper, so the hero flows straight in */
+  background:
+    var(--sky-fade),
+    linear-gradient(180deg, rgb(var(--sky)) 0%, rgb(var(--sky) / 0) 18%, rgb(var(--night) / 0) 58%, rgb(var(--night) / 0.08) 68%, rgb(var(--night) / 0.25) 78%, rgb(var(--night) / 0.5) 87%, rgb(var(--night) / 0.78) 94%, rgb(var(--night)) 100%);
+}
+
+.intro__copy {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 900px);
+  padding: clamp(110px, 15vh, 160px) clamp(20px, 6.5vw, 96px) clamp(60px, 10vh, 110px);
+}
+
+.intro__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--ink-soft);
+  letter-spacing: 0.28em;
+}
+
+.intro__eyebrow::after {
+  content: '';
+  width: clamp(80px, 12vw, 200px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
 }
 
 .intro__title {
   margin: 0;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: min(17.5vh, 15.5vw);
+  font-size: clamp(3rem, 6vw, 6.4rem);
   font-weight: 500;
-  line-height: 0.86;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
   color: var(--ink);
+}
+
+.intro__title em {
+  font-style: italic;
+}
+
+/* "Life" — the first italic word — in leaf green */
+.intro__mask:nth-child(2) em {
+  color: var(--color-blue);
 }
 
 /* each line rises out of its own mask (padded so italic overhangs
@@ -104,92 +160,80 @@
 .intro__mask {
   display: block;
   overflow: hidden;
-  padding: 0 0.2em 0.06em;
-  margin: 0 -0.2em -0.06em;
+  padding: 0 0.2em 0.08em;
+  margin: 0 -0.2em -0.08em;
 }
 
 .intro__line {
   display: inline-block;
 }
 
-.intro__line--italic {
-  font-style: italic;
-  letter-spacing: -0.035em;
-}
-
-/* thin stem with a dot at each end, drawn on scroll */
-.intro__stem {
-  display: flex;
-  justify-content: center;
-  padding-block: clamp(36px, 7vh, 72px);
-}
-
-.intro__stem-line {
-  position: relative;
-  width: 1px;
-  height: clamp(80px, 14vh, 130px);
-  background: var(--ink);
-  transform-origin: top;
-}
-
-.intro__stem-line::before,
-.intro__stem-line::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
-  border-radius: 50%;
-  background: var(--ink);
-}
-
-.intro__stem-line::before { top: -2px; }
-.intro__stem-line::after { bottom: -2px; }
-
-.intro__block {
-  max-width: 640px;
-  margin-inline: auto;
-  padding-inline: clamp(20px, 6vw, 40px);
-}
-
-.intro__lead {
-  margin: 0;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.9rem, 2.8vw, 2.7rem);
-  font-weight: 400;
-  line-height: 1.12;
-  text-wrap: balance;
-}
-
 .intro__text {
-  max-width: 31em;
-  margin: clamp(18px, 3vh, 28px) auto 0;
-  font-size: clamp(0.98rem, 1.1vw, 1.08rem);
-  line-height: 1.75;
-  color: var(--ink-soft);
+  max-width: 28em;
+  margin: clamp(22px, 3.6vh, 34px) 0 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.2rem, 1.45vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
 }
 
-/* Our Goals: a numbered list between hairlines */
+.intro__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(22px, 3.6vh, 34px);
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #f4efe8;
+  background: #55693f; /* deep leaf green — readable white text */
+  transition: background 0.3s ease;
+}
+
+.intro__cta svg {
+  transition: translate 0.35s var(--ease-out);
+}
+
+.intro__cta:hover {
+  background: var(--ink);
+}
+
+.intro__cta:hover svg {
+  translate: 3px 0;
+}
+
+/* Our goals: a row of four — line icon over a short label, hairlines between */
 .intro__goal-list {
-  margin: clamp(26px, 4.5vh, 44px) auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: min(700px, 46vw);
+  margin: clamp(30px, 5vh, 52px) 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgb(31 44 64 / 0.14);
 }
 
 .intro__goal {
-  padding: clamp(16px, 2.6vh, 24px) 0;
-  border-bottom: 1px solid rgb(31 44 64 / 0.14);
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(1.3rem, 1.8vw, 1.65rem);
-  font-weight: 400;
-  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 4px clamp(10px, 1.2vw, 20px);
+  text-align: center;
+  font-size: clamp(0.85rem, 0.9vw, 0.95rem);
+  line-height: 1.4;
   color: var(--ink);
-  text-wrap: balance;
 }
 
+.intro__goal + .intro__goal {
+  border-left: 1px solid rgb(31 44 64 / 0.18);
+}
 
+.intro__goal-icon {
+  color: #55693f;
+}
 
 /* ---------- Mission: one screen, cut-out flowers along the bottom ---------- */
 
@@ -309,7 +353,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 70% 50%; /* the tree + sun inside the card */
+  object-position: 72% 35%; /* keep her face in frame */
   clip-path: inset(9% 36% 9% 36% round 22px);
   will-change: clip-path;
 }
@@ -373,11 +417,13 @@
   inset: 0;
   z-index: 2;
   display: grid;
-  place-items: center;
-  padding: 0 8vw;
-  font-size: clamp(2.6rem, 6vw, 6rem);
+  /* left half: the woman in the photo stands on the right */
+  align-items: center;
+  justify-items: start;
+  padding: 0 52vw 0 8vw;
+  font-size: clamp(2.6rem, 5vw, 5.4rem);
   line-height: 1.04;
-  text-align: center;
+  text-align: left;
   color: #fff;
   text-shadow: 0 4px 40px rgb(19 28 43 / 0.45);
   opacity: 0;
@@ -421,12 +467,42 @@
 /* ---------- phones / narrow ---------- */
 
 @media (max-width: 899px) {
-  .intro__hold {
-    min-height: 82svh;
+  /* phones: copy first, then the photo below it, faded in at its top */
+  .intro {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .intro__title {
-    font-size: min(19vw, 15vh);
+  .intro__bg {
+    position: relative;
+    order: 2;
+    height: 62vh;
+  }
+
+  .intro__photo {
+    width: 100%;
+    object-position: 62% 40%;
+  }
+
+  .intro__bg::after {
+    background: linear-gradient(180deg, rgb(var(--night)) 0%, rgb(var(--night) / 0) 30%, rgb(var(--night) / 0) 62%, rgb(var(--night) / 0.25) 78%, rgb(var(--night) / 0.6) 90%, rgb(var(--night)) 100%);
+  }
+
+  .intro {
+    background: rgb(var(--night));
+  }
+
+  .intro__copy {
+    padding-bottom: 0;
+  }
+
+  .intro__goal-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 26px;
+  }
+
+  .intro__goal:nth-child(3) {
+    border-left: 0;
   }
 
   .mission {

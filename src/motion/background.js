@@ -15,7 +15,7 @@ import { ScrollTrigger, gsap } from './core.js'
 // each light section's own tone — soft enough for navy text, different
 // enough that the page visibly changes as you move between sections
 const PALETTE = {
-  '#about': '247 243 236', // cream
+  '#about': '243 233 220', // warm cream — the sky in the intro photo
   '#services': '239 230 216', // warm sand
   '#mission': '231 236 224', // soft sage
   '#vision': '228 233 238', // mist blue

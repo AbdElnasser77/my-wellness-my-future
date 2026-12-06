@@ -193,7 +193,9 @@
 .hero__paper {
   position: absolute;
   inset: 0;
-  background: var(--paper);
+  /* the intro photo's sky (with its cream fade on the left), so the shrunk
+     card sits in the same sky that the next section continues */
+  background: var(--sky-fade), rgb(var(--sky));
   opacity: 0;
 }
 

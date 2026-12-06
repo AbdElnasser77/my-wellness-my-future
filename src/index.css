@@ -19,7 +19,13 @@
   /* page colour as an RGB triplet — animated on scroll (motion/background.js);
      every section's background and edge fades use it, so they stay seamless.
      Cream by default: the hero and footer paint their own dark backgrounds. */
-  --night: 247 243 236;
+  --night: 243 233 220;
+
+  /* the sky at the top of the intro photo (public/about-idea.png). The
+     paper the hero shrinks onto is this sky with the same cream fade on
+     its left as the intro, so the two meet seamlessly. */
+  --sky: 200 203 206;
+  --sky-fade: linear-gradient(90deg, rgb(var(--night)) 28%, rgb(var(--night) / 0.75) 40%, rgb(var(--night) / 0) 60%);
 
   /* Typography */
   --font-display: 'Manrope Variable', system-ui, sans-serif;
@@ -102,5 +108,11 @@ button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1500px) {
+  :root {
+    --sky-fade: linear-gradient(90deg, rgb(var(--night)) 34%, rgb(var(--night) / 0.75) 46%, rgb(var(--night) / 0) 66%);
   }
 }

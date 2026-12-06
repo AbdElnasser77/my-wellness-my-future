@@ -1,54 +1,51 @@
-import { INTRO } from './approachContent.jsx'
+import { ArrowRight } from 'lucide-react'
+import { INTRO, withItalics } from './approachContent.jsx'
 import './Approach.css'
 
 /*
- * Intro — the name set huge in stacked capitals that fill the screen; as you
- * scroll on, each line greys out in turn, a thin stem draws down, and the
- * blocks (the intro, then our goals) rise in underneath.
- * Motion lives in motion/scenes.js.
+ * Intro ("Our philosophy") — the photo fills the section on the right and
+ * melts into the warm cream page on the left (same colour as its sky and
+ * as the paper the hero shrinks onto), so the section reads as part of the
+ * page. Copy on the left: eyebrow, headline, text, a pill, and our goals as
+ * an icon row. The photo fades in as you scroll in (motion/scenes.js).
  */
-
-function Stem() {
-  return (
-    <div className="intro__stem" aria-hidden="true">
-      <span className="intro__stem-line" />
-    </div>
-  )
-}
-
 function Intro() {
   return (
     <section className="intro" id="about" aria-labelledby="intro-title">
-      <div className="intro__hold">
-        <h2 className="intro__title" id="intro-title" aria-label={INTRO.title.join(' ')}>
+      <div className="intro__bg" aria-hidden="true">
+        <img className="intro__photo" src={INTRO.image} alt="" loading="lazy" decoding="async" />
+      </div>
+
+      <div className="intro__copy">
+        <p className="eyebrow intro__eyebrow" data-rise>
+          {INTRO.eyebrow}
+        </p>
+
+        <h2 className="intro__title" id="intro-title">
           {INTRO.title.map((line, i) => (
-            <span key={i} className="intro__mask" aria-hidden="true">
-              <span className={`intro__line${i % 2 ? ' intro__line--italic' : ''}`}>{line}</span>
+            <span key={i} className="intro__mask">
+              <span className="intro__line">{withItalics(line)}</span>
             </span>
           ))}
         </h2>
-      </div>
 
-      <Stem />
+        <p className="intro__text" data-rise>
+          {INTRO.text}
+        </p>
 
-      <div className="intro__block" data-rise-stagger>
-        <h3 className="intro__lead">{INTRO.lead}</h3>
-        <p className="intro__text">{INTRO.text}</p>
-      </div>
-
-      <Stem />
-
-      <div className="intro__block">
-        <h3 className="intro__lead" data-rise>
+        <a href="#goals" className="intro__cta" data-rise>
           {INTRO.goalsTitle}
-        </h3>
-        <ol className="intro__goal-list" data-rise-stagger>
-          {INTRO.goals.map((goal) => (
-            <li key={goal} className="intro__goal">
-              {goal}
+          <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
+        </a>
+
+        <ul className="intro__goal-list" id="goals" aria-label={INTRO.goalsTitle} data-rise-stagger>
+          {INTRO.goals.map(({ text, icon: Icon }) => (
+            <li key={text} className="intro__goal">
+              <Icon className="intro__goal-icon" size={30} strokeWidth={1.3} aria-hidden="true" />
+              <span>{text}</span>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   )

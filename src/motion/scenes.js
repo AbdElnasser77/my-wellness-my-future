@@ -60,7 +60,7 @@ export function sceneMotion() {
       })
     })
 
-    /* ---------- Intro: stacked capitals ---------- */
+    /* ---------- Intro: headline lines + the photo fading in ---------- */
     const introLines = gsap.utils.toArray('.intro__line')
     if (introLines.length) {
       // the lines rise out of their masks as the title comes into view
@@ -72,27 +72,12 @@ export function sceneMotion() {
         clearProps: 'transform',
         scrollTrigger: { trigger: '.intro__title', start: 'top 80%', once: true },
       })
-      // then, scrolling on, each line greys out as it climbs the screen
-      introLines.forEach((line) => {
-        gsap.fromTo(
-          line,
-          { color: '#1f2c40' },
-          {
-            color: 'rgba(31, 44, 64, 0.2)',
-            ease: 'none',
-            immediateRender: false,
-            scrollTrigger: { trigger: line, start: 'top 40%', end: 'top 2%', scrub: true },
-          },
-        )
-      })
-      // the stems draw downward
-      gsap.utils.toArray('.intro__stem-line').forEach((stem) => {
-        gsap.fromTo(
-          stem,
-          { scaleY: 0 },
-          { scaleY: 1, ease: 'none', scrollTrigger: { trigger: stem, start: 'top 85%', end: 'top 50%', scrub: 0.4 } },
-        )
-      })
+      // the photo fades in over the page as the section scrolls in
+      gsap.fromTo(
+        '.intro__bg',
+        { opacity: 0 },
+        { opacity: 1, ease: 'none', scrollTrigger: { trigger: '.intro', start: 'top 80%', end: 'top 15%', scrub: true } },
+      )
     }
 
     /* ---------- How we care: photo cards rise in ---------- */
@@ -164,8 +149,12 @@ export function sceneMotion() {
         .to('.promise__panel', { opacity: 0, y: -24, duration: 0.3, stagger: 0.05 })
         .fromTo(
           '.promise__photo',
-          { clipPath: 'inset(9% 36% 9% 36% round 22px)' },
-          { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 0.7, ease: 'power2.inOut' },
+          // the woman stands right of centre in the photo: while it's a
+          // card the photo is slid left 19% so she sits inside it, and the
+          // cut-out is shifted right by the same amount so the card itself
+          // stays centred (36% from each edge). Both ease back together.
+          { clipPath: 'inset(9% 17% 9% 55% round 22px)', xPercent: -19 },
+          { clipPath: 'inset(0% 0% 0% 0% round 0px)', xPercent: 0, duration: 0.7, ease: 'power2.inOut' },
           '-=0.15',
         )
         .to('.promise__closing', { opacity: 1, duration: 0.25 })
