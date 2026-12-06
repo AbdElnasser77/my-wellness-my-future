@@ -35,7 +35,7 @@ export function startMotion() {
       lerp: 0.09, // lower = smoother / floatier
       anchors: true, // smooth-scroll for in-page links like #about
     })
-    window.__lenis = lenis // the chapter strip settles through it (scenes.js)
+    window.__lenis = lenis // the Promise pin settles through it (scenes.js)
     lenis.on('scroll', ScrollTrigger.update)
     tick = (time) => lenis.raf(time * 1000)
     gsap.ticker.add(tick)

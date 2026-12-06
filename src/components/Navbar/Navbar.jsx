@@ -12,9 +12,9 @@ const LINKS = [
 ]
 
 // the footer counts as the last link's neighbour: no link is active there
-const TRACKED = [...LINKS.map((l) => l.href), '#mission', '#vision', '#promise', '#contact']
+const TRACKED = [...LINKS.map((l) => l.href), '#promise', '#contact']
 // chapters that belong to a link
-const ALIAS = { '#mission': '#about', '#vision': '#about', '#promise': '#about' }
+const ALIAS = { '#promise': '#about' }
 
 /*
  * Fixed navbar, editorial style.

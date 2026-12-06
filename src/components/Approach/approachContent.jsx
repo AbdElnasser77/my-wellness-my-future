@@ -1,6 +1,6 @@
 /*
- * Copy for the "who we are" chapters: Intro statement, Mission, Vision
- * and Promise. Text adapted from the live site (mission, vision, goals).
+ * Copy for the "who we are" chapters: the Intro, and Promise (with our
+ * mission and vision). Text adapted from the live site (mission, vision, goals).
  */
 
 import { ChartNoAxesColumnIncreasing, Flower2, HeartPulse, Leaf } from 'lucide-react'
@@ -22,33 +22,20 @@ export const INTRO = {
   ],
 }
 
+// Mission + Vision: floating cards beside the Promise one, same style
 export const MISSION = {
   eyebrow: 'Our mission',
-  title: 'Wellness for every *stage* of life.',
-  text:
-    'A visionary wellness project by the expert team at Everlast Wellness Medical Center — born in March 2023 and brought to life in October 2023 as a model for empowering Emirati employees.',
-  strong: 'Every program is guided by your goals, your schedule and your well-being.',
-  image: '/bottom-1-scaled.webp', // cut-out wildflowers (transparent)
+  title: 'Wellness for every stage of life — guided by your goals and your well-being.',
 }
 
 export const VISION = {
   eyebrow: 'Our vision',
-  title: 'We believe wellness should bring balance, confidence and peace of mind.',
-  text:
-    'A world where every Emirati employee lives in harmony with body, mind, and spirit — where wellness is not a luxury but a right.',
-  strong: 'Born in Abu Dhabi to help every woman take charge of her health with confidence, compassion, and clarity.',
-  image: '/nature/hills.webp',
+  title: 'A world where every Emirati employee lives in harmony with body, mind and spirit.',
 }
 
 export const PROMISE = {
   eyebrow: 'Our promise',
   title: 'We take the time to understand what matters to you — and grow with you.',
-  points: [
-    'Promote preventive health & wellness',
-    'Embrace natural, holistic beauty',
-    'Wellness for Emirati empowerment',
-    'A safe space for growth',
-  ],
   image: '/Golden%20Hour%20City%20Portrait.png', // woman in the city at golden hour
   closing: 'When women are well, *communities thrive.*',
 }

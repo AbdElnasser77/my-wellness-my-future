@@ -30,7 +30,7 @@ import './motion/motion.css'
 const SECTIONS = [
   () => import('./components/Approach/Intro.jsx'), // statement + drifting photos
   () => import('./components/Services/Services.jsx'), // "How we care" row
-  () => import('./components/Approach/Approach.jsx'), // mission, vision, promise
+  () => import('./components/Approach/Approach.jsx'), // promise (with mission + vision)
   () => import('./components/Testimonials/Testimonials.jsx'),
   () => import('./components/Membership/Membership.jsx'),
   () => import('./components/Faq/Faq.jsx'),

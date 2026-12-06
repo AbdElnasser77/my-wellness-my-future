@@ -7,7 +7,7 @@
    headings, spacing) scale with the screen height so everything fits.
    Below that (phones, very short windows) sections can grow, so nothing
    is ever cut off. The light chapters after the hero (Intro, How we
-   care, Mission, Vision, Promise) size themselves for their scroll
+   care, Promise) size themselves for their scroll
    scenes. Loaded after the section stylesheets in App.jsx.
    ========================================================= */
 

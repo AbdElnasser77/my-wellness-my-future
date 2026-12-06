@@ -1,4 +1,4 @@
-import { MQ, ScrollTrigger, SplitText, blurWords, gsap } from './core.js'
+import { MQ, ScrollTrigger, blurWords, gsap } from './core.js'
 
 /*
  * Scroll scenes for the light chapters (after the hero shrinks):
@@ -6,17 +6,12 @@ import { MQ, ScrollTrigger, SplitText, blurWords, gsap } from './core.js'
  *   - every [data-rise] block: soft fade + rise once
  *   - every [data-rise-stagger] group: its children rise one by one
  *   - "How we care": photo cards rise in, opening from a clipped edge
- *   - Mission → Vision → Promise (desktop): one horizontal strip that pins;
- *     scrolling down slides it right one full screen at a time, then the
- *     Promise photo opens to full screen with the closing line over it;
- *     it never rests mid-slide (settles on the next section)
+ *   - Promise (desktop): the section pins; the panels (promise, mission +
+ *     vision) clear and the photo opens to full screen with the closing
+ *     line over it; it never rests half-open (settles on either end)
  * Phones get the reveals but no pinning (the chapters stack); reduced
  * motion gets none of it (everything is simply visible).
  */
-
-// words start faint and out of focus, then sharpen in turn
-const BLUR_FROM = { opacity: 0.06, filter: 'blur(10px)', yPercent: 14 }
-const BLUR_TO = { opacity: 1, filter: 'blur(0px)', yPercent: 0 }
 
 export function sceneMotion() {
   const mm = gsap.matchMedia()
@@ -24,19 +19,18 @@ export function sceneMotion() {
   mm.add({ desktop: MQ.desktop, mobile: MQ.mobile }, ({ conditions }) => {
     const d = conditions.desktop
     const cleanups = []
-    const chapters = document.querySelector('.chapters')
-    // on desktop, Vision + Promise are revealed by the strip's own timeline
-    const inStrip = (el) => d && !!el.closest('.vision, .promise')
+    const promise = document.querySelector('.promise')
 
     /* ---------- blur reveals + rises ---------- */
     gsap.utils.toArray('[data-blur-words]').forEach((el) => {
-      if (inStrip(el)) return
-      const r = blurWords(el)
+      // the Promise cards pin with their section: their lines sharpen as
+      // the section arrives, so they're all clear by the time it pins
+      const inPin = d && promise?.contains(el)
+      const r = blurWords(el, inPin ? { trigger: promise, start: 'top 75%', end: 'top 5%' } : undefined)
       if (r) cleanups.push(() => r.split.revert())
     })
 
     gsap.utils.toArray('[data-rise]').forEach((el) => {
-      if (inStrip(el)) return
       gsap.from(el, {
         y: 26,
         opacity: 0,
@@ -93,60 +87,27 @@ export function sceneMotion() {
         .from(photo, { scale: 1.3, duration: 1.8, ease: 'cinema', clearProps: 'transform' }, 0)
     })
 
-    /* ---------- Mission: flowers grow up from the bottom edge ---------- */
-    if (document.querySelector('.mission__flowers')) {
-      gsap.fromTo(
-        '.mission__flowers',
-        { yPercent: 30, opacity: 0.3 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          ease: 'none',
-          scrollTrigger: { trigger: '.mission', start: 'top 85%', end: 'top top', scrub: true },
-        },
-      )
-    }
-
-    /* ---------- Mission → Vision → Promise: horizontal strip (desktop) ---------- */
-    if (chapters && d) {
-      chapters.classList.add('chapters--h')
-      const track = chapters.querySelector('.chapters__track')
-      const vTitle = SplitText.create('.vision__title', { type: 'words', wordsClass: 'blur-word' })
-      const pTitle = SplitText.create('.promise__title', { type: 'words', wordsClass: 'blur-word' })
-      const slide = (n) => () => -n * window.innerWidth
-
+    /* ---------- Promise: pins, then the photo opens up (desktop) ---------- */
+    if (promise && d) {
       const tl = gsap
         .timeline({
           defaults: { ease: 'none' },
           scrollTrigger: {
-            trigger: chapters,
+            trigger: promise,
             start: 'top top',
-            end: '+=460%',
+            end: '+=180%',
             pin: true,
             scrub: 0.6,
             invalidateOnRefresh: true,
           },
         })
-        // resting points (the strip settles on these, see below)
-        .addLabel('mission')
-        // hold on Mission for a beat
-        .to({}, { duration: 0.25 })
-        // → Vision: the photo arrives a little behind its panel
-        .to(track, { x: slide(1), duration: 1, ease: 'power1.inOut' })
-        .fromTo('.vision__media', { xPercent: 35 }, { xPercent: 0, duration: 1, ease: 'power2.out' }, '<')
-        .fromTo('.vision__photo', { scale: 1.18 }, { scale: 1, duration: 1.4 }, '<')
-        .fromTo(vTitle.words, BLUR_FROM, { ...BLUR_TO, stagger: 0.04, duration: 0.35 }, '<0.55')
-        .fromTo('.vision__text [data-rise]', { y: 20, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.3 }, '<0.3')
-        .addLabel('vision')
-        .to({}, { duration: 0.4 })
-        // → Promise
-        .to(track, { x: slide(2), duration: 1, ease: 'power1.inOut' })
-        .fromTo(pTitle.words, BLUR_FROM, { ...BLUR_TO, stagger: 0.04, duration: 0.35 }, '<0.6')
-        .fromTo('.promise__panel--list', { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4 }, '<0.1')
-        .addLabel('promise')
-        .to({}, { duration: 0.4 })
-        // panels clear, the photo opens to full screen, the line appears
-        .to('.promise__panel', { opacity: 0, y: -24, duration: 0.3, stagger: 0.05 })
+        // resting points (the section settles on these, see below)
+        .addLabel('card')
+        // hold on the card + panels for a beat
+        .to({}, { duration: 0.35 })
+        // the photo opens to full screen and the cards clear as it grows,
+        // then the line appears
+        .to('.promise__panel', { opacity: 0, y: -24, duration: 0.4, stagger: 0.05 })
         .fromTo(
           '.promise__photo',
           // the woman stands right of centre in the photo: while it's a
@@ -155,7 +116,7 @@ export function sceneMotion() {
           // stays centred (36% from each edge). Both ease back together.
           { clipPath: 'inset(9% 17% 9% 55% round 22px)', xPercent: -19 },
           { clipPath: 'inset(0% 0% 0% 0% round 0px)', xPercent: 0, duration: 0.7, ease: 'power2.inOut' },
-          '-=0.15',
+          '<', // starts with the cards (labels are resting points, so no label)
         )
         .to('.promise__closing', { opacity: 1, duration: 0.25 })
         .fromTo('.promise__closing em', { opacity: 0.2, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2 })
@@ -163,18 +124,10 @@ export function sceneMotion() {
         .to({}, { duration: 0.4 })
         .addLabel('open')
 
-      // expose the strip to motion/background.js, which tints the page per
-      // panel (the panels sit side by side, so their own triggers can't)
-      chapters.strip = {
-        trigger: tl.scrollTrigger,
-        stops: Object.fromEntries(Object.entries(tl.labels).map(([k, t]) => [k, t / tl.duration()])),
-      }
-
       /*
-       * Never rest mid-slide: when scrolling pauses inside the strip, glide
-       * on to the next resting point in the direction you were going (or
-       * the nearest one). Done through Lenis — GSAP's own snap fights the
-       * smooth scroll.
+       * Never rest half-open: when scrolling pauses inside the pin, glide
+       * on to the end you were heading for (or the nearest). Done through
+       * Lenis — GSAP's own snap fights the smooth scroll.
        */
       const lenis = window.__lenis
       if (lenis) {
@@ -209,23 +162,8 @@ export function sceneMotion() {
       }
 
       cleanups.push(() => {
-        delete chapters.strip
-        vTitle.revert()
-        pTitle.revert()
-        chapters.classList.remove('chapters--h')
-        gsap.set([track, '.vision__media', '.vision__photo', '.promise__panel', '.promise__photo', '.promise__closing'], {
-          clearProps: 'all',
-        })
+        gsap.set(['.promise__panel', '.promise__photo', '.promise__closing'], { clearProps: 'all' })
       })
-    }
-
-    /* ---------- Vision on phones: the photo rises into place ---------- */
-    if (!d && document.querySelector('.vision__media')) {
-      gsap.fromTo(
-        '.vision__media',
-        { yPercent: 12, opacity: 0 },
-        { yPercent: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.vision__media', start: 'top 95%', end: 'top 55%', scrub: 0.6 } },
-      )
     }
 
     return () => cleanups.forEach((fn) => fn())

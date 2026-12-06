@@ -17,14 +17,11 @@ import { ScrollTrigger, gsap } from './core.js'
 const PALETTE = {
   '#about': '243 233 220', // warm cream — the sky in the intro photo
   '#services': '239 230 216', // warm sand
-  '#mission': '231 236 224', // soft sage
-  '#vision': '228 233 238', // mist blue
   '#promise': '242 235 224', // light sand
   '#testimonials': '247 243 236', // cream
   '#membership': '233 238 228', // pale sage
   '#faq': '241 234 223', // sand
 }
-const STRIP = ['#mission', '#vision', '#promise']
 
 export function setPageTheme(theme) {
   const root = document.documentElement
@@ -43,29 +40,7 @@ export function backgroundMotion() {
     gsap.to(root, { '--night': rgb, duration: instant ? 0 : 1, ease: 'power2.inOut', overwrite: 'auto' })
   }
 
-  // desktop: Mission → Vision → Promise slide sideways inside one pinned
-  // strip, so the tone follows the slide (switching halfway between panels)
-  const strip = document.querySelector('.chapters')?.strip
-  if (strip) {
-    const { trigger: st, stops } = strip
-    const cuts = [(stops.mission + stops.vision) / 2, (stops.vision + stops.promise) / 2]
-    triggers.push(
-      ScrollTrigger.create({
-        trigger: '.chapters',
-        // starts as Mission comes up the screen, like the other sections
-        start: () => st.start - window.innerHeight * 0.45,
-        end: () => st.end,
-        onUpdate: (self) => {
-          const p = (self.scroll() - st.start) / (st.end - st.start)
-          const i = p < cuts[0] ? 0 : p < cuts[1] ? 1 : 2
-          fadeTo(PALETTE[STRIP[i]])
-        },
-      }),
-    )
-  }
-
   Object.entries(PALETTE).forEach(([sel, rgb]) => {
-    if (strip && STRIP.includes(sel)) return
     const el = document.querySelector(sel)
     if (!el) return
     triggers.push(
